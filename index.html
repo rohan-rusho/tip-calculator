@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip Calculator — Split the Bill Fairly in Seconds</title>
+  <meta name="description" content="A fast, free tip calculator. Enter the bill, slide the tip percentage, split it between friends — and see exactly what everyone owes, live as you type. No sign-up." />
+  <meta name="keywords" content="tip calculator, split bill, tip percentage, bill splitter, restaurant tip" />
+  <meta name="author" content="Tip Calculator" />
+  <meta name="theme-color" content="#14100c" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tip Calculator — Split the Bill Fairly in Seconds" />
+  <meta property="og:description" content="Enter the bill, pick a tip, split it between friends — see what everyone owes, live as you type." />
+  <meta property="og:site_name" content="Tip Calculator" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tip Calculator — Split the Bill Fairly in Seconds" />
+  <meta name="twitter:description" content="Enter the bill, pick a tip, split it between friends — see what everyone owes, live as you type." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Tip Calculator — home">
+        <span class="logo-mark" aria-hidden="true">🧾</span>
+        Tip <em>Calculator</em>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#tool">Calculator</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <a class="nav-cta" href="#tool">Split the bill 🧮</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="#tool">Calculator</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="container hero-narrow">
+        <span class="eyebrow">Free · No sign-up · Instant math</span>
+        <h1>Split the bill.<br /><span class="grad">Skip the awkward math.</span></h1>
+        <p class="hero-sub">Enter the bill, slide the tip, tap how many people are splitting it — and see <strong>exactly what everyone owes</strong>, live as you type.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tool">🧮 Calculate the tip</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <p class="hero-note">Live updates · Tip presets · Split up to 20 ways</p>
+      </div>
+    </section>
+
+    <!-- ============ Tool ============ -->
+    <section class="section" id="tool">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The tool</span>
+          <h2>Your bill, broken down.</h2>
+          <p>Every number updates the moment you change anything — no calculate button, no waiting.</p>
+        </div>
+
+        <div class="tool-card reveal">
+          <label class="field-label" for="bill-input">Bill amount</label>
+          <div class="bill-row">
+            <span class="currency-symbol" aria-hidden="true">$</span>
+            <input class="number-input" id="bill-input" type="number" min="0" step="0.01" value="100" inputmode="decimal" placeholder="0.00" />
+          </div>
+
+          <label class="field-label" for="tip-range">Tip — <span id="tip-display">15</span>%</label>
+          <div class="tip-row">
+            <input type="range" id="tip-range" min="0" max="30" step="1" value="15" aria-label="Tip percentage" />
+            <span class="tip-value" id="tip-value" aria-hidden="true">15%</span>
+          </div>
+          <div class="chip-row" style="margin-top: 14px;" role="group" aria-label="Tip presets">
+            <button class="chip-btn" type="button" data-tip="10" aria-pressed="false">10% · Okay</button>
+            <button class="chip-btn active" type="button" data-tip="15" aria-pressed="true">15% · Good</button>
+            <button class="chip-btn" type="button" data-tip="18" aria-pressed="false">18% · Great</button>
+            <button class="chip-btn" type="button" data-tip="20" aria-pressed="false">20% · Excellent</button>
+            <button class="chip-btn" type="button" data-tip="25" aria-pressed="false">25% · Generous</button>
+          </div>
+
+          <span class="field-label" id="people-label">Split between</span>
+          <div class="people-row" role="group" aria-labelledby="people-label">
+            <button class="stepper-btn" id="people-minus" type="button" aria-label="One fewer person">−</button>
+            <div class="people-display">
+              <div class="people-number" id="people-number" aria-live="polite">2</div>
+              <div class="people-label" id="people-word">people</div>
+            </div>
+            <button class="stepper-btn" id="people-plus" type="button" aria-label="One more person">+</button>
+          </div>
+
+          <div class="result-panel" aria-live="polite">
+            <div class="results-grid">
+              <div class="result-cell">
+                <div class="result-label">Tip amount</div>
+                <div class="result-value" id="result-tip">$0.00</div>
+              </div>
+              <div class="result-cell">
+                <div class="result-label">Total with tip</div>
+                <div class="result-value" id="result-total">$0.00</div>
+              </div>
+              <div class="result-cell hero-cell">
+                <div class="result-label">Each person pays</div>
+                <div class="result-value" id="result-per-person">$0.00</div>
+              </div>
+            </div>
+            <p class="breakdown" id="breakdown"></p>
+          </div>
+
+          <div class="action-row">
+            <button class="btn btn-ghost" id="reset-btn" type="button">↺ Reset to $100 · 15% · 2 people</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How it works ============ -->
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dead simple</span>
+          <h2>How it works.</h2>
+          <p>Three steps between you and a fair split.</p>
+        </div>
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Enter the bill</h3>
+            <p>Type the total before tip. Tax and discounts are already in — just use the number on the receipt.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Pick a tip</h3>
+            <p>Slide to any percentage or tap a preset — 15% is the classic, 20% for great service.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Split it up</h3>
+            <p>Tap + or − for the headcount. The per-person total updates instantly — no mental math at the table.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="logo" href="#top" aria-label="Tip Calculator — back to top">
+            <span class="logo-mark" aria-hidden="true">🧾</span>
+            Tip <em>Calculator</em>
+          </a>
+          <p>A fast, free tip calculator that splits the bill fairly. No account, nothing stored.</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#tool">Calculator</a>
+          <a href="#how">How it works</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Tip Calculator. Good service deserves a good tip. 🧾</span>
+        <span>Live math · No sign-up</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
