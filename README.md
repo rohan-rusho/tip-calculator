@@ -2,6 +2,8 @@
 
 A fast, free tip calculator. Enter the bill, slide the tip percentage, split it between friends — and see exactly what everyone owes, live as you type.
 
+**Try it live:** https://rohan-rusho.github.io/tip-calculator/
+
 ## Features
 
 - **Bill amount** — type any amount, with a currency prefix
