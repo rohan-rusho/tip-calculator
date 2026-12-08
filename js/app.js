@@ -64,26 +64,24 @@ function syncPresetButtons() {
   });
 }
 
+/* ---- toast ---- */
+var toastTimer = null;
 function showToast(message) {
   els.toast.textContent = message;
   els.toast.classList.add("show");
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(function () {
-    els.toast.classList.remove("show");
-  }, 2500);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { els.toast.classList.remove("show"); }, 2400);
 }
 
+/* ---- wiring ---- */
 els["bill-input"].addEventListener("input", function () {
-  var value = parseFloat(els["bill-input"].value);
-  state.bill = isNaN(value) ? 0 : value;
+  state.bill = parseFloat(els["bill-input"].value);
   render();
 });
-
 els["tip-range"].addEventListener("input", function () {
   state.tipPct = parseInt(els["tip-range"].value, 10);
   render();
 });
-
 document.querySelectorAll("[data-tip]").forEach(function (btn) {
   btn.addEventListener("click", function () {
     state.tipPct = parseInt(btn.getAttribute("data-tip"), 10);
@@ -91,15 +89,12 @@ document.querySelectorAll("[data-tip]").forEach(function (btn) {
     render();
   });
 });
-
 els["people-minus"].addEventListener("click", function () {
   if (state.people > 1) { state.people--; render(); }
 });
-
 els["people-plus"].addEventListener("click", function () {
   if (state.people < MAX_PEOPLE) { state.people++; render(); }
 });
-
 els["people-input"].addEventListener("input", function () {
   var value = parseInt(els["people-input"].value, 10);
   if (isNaN(value)) { return; }
@@ -107,7 +102,6 @@ els["people-input"].addEventListener("input", function () {
   render();
   if (state.people !== value) { els["people-input"].value = state.people; }
 });
-
 els["reset-btn"].addEventListener("click", function () {
   state.bill = 100;
   state.tipPct = 15;
