@@ -98,11 +98,18 @@
             <button class="stepper-btn" id="people-plus" type="button" aria-label="One more person">+</button>
           </div>
 
+          <label class="field-label" for="people-input">Split among</label>
+          <input class="number-input" id="people-input" type="number" min="1" max="20" step="1" value="2" inputmode="numeric" />
+
           <div class="result-panel" aria-live="polite">
             <div class="results-grid">
               <div class="result-cell">
                 <div class="result-label">Tip amount</div>
                 <div class="result-value" id="result-tip">$0.00</div>
+              </div>
+              <div class="result-cell">
+                <div class="result-label">Tip per person</div>
+                <div class="result-value" id="result-tip-per-person">$0.00</div>
               </div>
               <div class="result-cell">
                 <div class="result-label">Total with tip</div>

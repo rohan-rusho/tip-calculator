@@ -4,9 +4,9 @@
 
 var els = {};
 ["bill-input", "tip-range", "tip-value", "tip-display",
- "people-minus", "people-plus", "people-number", "people-word",
- "result-tip", "result-total", "result-per-person", "breakdown",
- "reset-btn", "nav-toggle", "mobile-menu", "site-header", "toast", "year"
+"people-input", "people-minus", "people-plus", "people-number", "people-word",
+"result-tip", "result-tip-per-person", "result-total", "result-per-person", "breakdown",
+"reset-btn", "nav-toggle", "mobile-menu", "site-header", "toast", "year"
 ].forEach(function (id) { els[id] = document.getElementById(id); });
 
 var state = { bill: 100, tipPct: 15, people: 2 };
@@ -33,9 +33,13 @@ function calculate(bill, tipPct, people) {
 function render() {
   var result = calculate(state.bill, state.tipPct, state.people);
   els["result-tip"].textContent = money(result.tip);
+  els["result-tip-per-person"].textContent = money(result.tipPerPerson);
   els["result-total"].textContent = money(result.total);
   els["result-per-person"].textContent = money(result.perPerson);
   els["people-number"].textContent = state.people;
+  if (document.activeElement !== els["people-input"]) {
+    els["people-input"].value = state.people;
+  }
   els["people-word"].textContent = state.people === 1 ? "person" : "people";
   els["people-minus"].disabled = state.people <= 1;
   els["people-plus"].disabled = state.people >= MAX_PEOPLE;
@@ -90,6 +94,13 @@ els["people-minus"].addEventListener("click", function () {
 });
 els["people-plus"].addEventListener("click", function () {
   if (state.people < MAX_PEOPLE) { state.people++; render(); }
+});
+els["people-input"].addEventListener("input", function () {
+  var value = parseInt(els["people-input"].value, 10);
+  if (isNaN(value)) { return; }
+  state.people = Math.min(MAX_PEOPLE, Math.max(1, value));
+  render();
+  if (state.people !== value) { els["people-input"].value = state.people; }
 });
 els["reset-btn"].addEventListener("click", function () {
   state.bill = 100;
